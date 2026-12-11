@@ -150,6 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Fix map size on container resize / load
         setTimeout(() => map.invalidateSize(), 400);
+        window.addEventListener('resize', () => map.invalidateSize());
     }
 
     // ─── Hero Card Dark Mode Toggle & Visual Affordance ───

@@ -119,6 +119,26 @@ body {
     background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
     background-attachment: fixed;
     transition: background-color var(--transition-base), color var(--transition-base);
+    position: relative;
+}
+
+/* Interactive Pointer-Aligned World Map Canvas Background */
+#worldMapCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+}
+
+header,
+main,
+section,
+footer {
+    position: relative;
+    z-index: 1;
 }
 
 a {
@@ -2325,7 +2345,11 @@ body.dark-mode .pagination-link {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 32px;
-    align-items: stretch;
+    align-items: center;
+}
+
+.contact-info {
+    min-width: 0;
 }
 
 .contact-lead {
@@ -2386,10 +2410,78 @@ body.dark-mode .pagination-link {
     color: var(--text-primary);
 }
 
+.contact-socials {
+    margin-top: 22px;
+}
+
+.contact-socials-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.social-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.social-icon-btn {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-cream);
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    color: var(--accent);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: var(--shadow-paper);
+    transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-fast);
+}
+
+.social-icon-btn::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease-out;
+}
+
+.social-icon-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-wash);
+    color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.social-icon-btn:hover::before {
+    transform: scaleX(1);
+}
+
+.social-icon-btn svg {
+    display: block;
+}
+
 /* ─── Waze-Style Toulouse Map Card ─── */
 .map-card-wrapper {
-    height: 100%;
     display: flex;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
 }
 
 .toulouse-map-card {
@@ -2400,6 +2492,7 @@ body.dark-mode .pagination-link {
     display: flex;
     flex-direction: column;
     width: 100%;
+    aspect-ratio: 1 / 1;
     position: relative;
     box-shadow: var(--shadow-paper);
     transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
@@ -2429,12 +2522,14 @@ body.dark-mode .pagination-link {
 
 .map-card-header {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 11px 16px;
     background: var(--surface-cream);
     border-bottom: 1px solid var(--surface-grid);
     z-index: 5;
+    flex-shrink: 0;
 }
 
 .map-live-status {
@@ -2450,28 +2545,31 @@ body.dark-mode .pagination-link {
     background: #10B981;
     box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
     animation: liveDotPulse 2s infinite ease-in-out;
+    flex-shrink: 0;
 }
 
 .live-label {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     color: var(--accent);
+    white-space: nowrap;
 }
 
 .map-coord {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     color: var(--text-tertiary);
+    white-space: nowrap;
+    line-height: 1.3;
 }
 
 .map-canvas-container {
     position: relative;
     width: 100%;
     flex: 1;
-    min-height: 280px;
-    height: 100%;
+    min-height: 0;
     overflow: hidden;
     background: var(--map-bg);
 }
@@ -2479,7 +2577,6 @@ body.dark-mode .pagination-link {
 .real-map-view {
     width: 100%;
     height: 100%;
-    min-height: 280px;
     z-index: 1;
 }
 
@@ -2749,6 +2846,10 @@ body.dark-mode .leaflet-control-attribution a {
         grid-template-columns: 1fr;
         gap: 32px;
     }
+    .toulouse-map-card {
+        max-width: 440px;
+        margin: 0 auto;
+    }
     .lab-grid {
         grid-template-columns: 1fr;
         gap: 28px;
@@ -2872,7 +2973,15 @@ body.dark-mode .leaflet-control-attribution a {
         flex-direction: column;
         align-items: flex-start;
         gap: 4px;
-        padding: 12px 16px;
+        padding: 11px 14px;
+    }
+    .toulouse-map-card {
+        aspect-ratio: auto;
+        max-width: 100%;
+    }
+    .map-canvas-container {
+        aspect-ratio: 1 / 1;
+        min-height: 260px;
     }
     .map-card-footer {
         flex-direction: column;
@@ -2943,6 +3052,9 @@ body.dark-mode .leaflet-control-attribution a {
     .contact-link-value {
         font-size: 0.875rem;
         word-break: break-word;
+    }
+    .map-coord {
+        font-size: 0.625rem;
     }
     .real-map-view {
         min-height: 250px;
