@@ -1,10 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Interactive Pointer-Aligned Micro-Rectangle Vector Field Background
-   Full-viewport grid of small rectangles orienting smoothly toward the cursor
+   Interactive Pointer-Aligned Micro-Rectangle Vector Field (Hero Section)
+   Full-bleed grid restricted to #hero that smoothly orients toward the cursor
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
     const canvas = document.getElementById('worldMapCanvas');
     if (!canvas) return;
+    const host = canvas.parentElement;
+    if (!host) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -21,7 +23,7 @@
     let rectHalfLen = 4.4;
     let rectThickness = 2.0;
 
-    // Pointer tracking with smooth easing
+    // Pointer tracking in host-local coordinates with smooth easing
     let hasPointer = false;
     let targetX = 0;
     let targetY = 0;
@@ -30,9 +32,11 @@
     let rafId = null;
 
     function layout() {
+        const rect = host.getBoundingClientRect();
+        width = Math.max(1, Math.round(rect.width));
+        height = Math.max(1, Math.round(rect.height));
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
+
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
         canvas.style.width = width + 'px';
@@ -78,13 +82,13 @@
         const isDark = document.body.classList.contains('dark-mode');
         const baseColor = isDark ? 'rgba(240, 237, 229, 0.16)' : 'rgba(42, 37, 32, 0.20)';
         const accentColor = isDark ? 'rgba(224, 122, 56, 0.72)' : 'rgba(196, 101, 42, 0.62)';
-        const influenceR = Math.min(width, height) * 0.26;
+        const influenceR = Math.min(width, height) * 0.28;
         const influenceR2 = hasPointer ? influenceR * influenceR : 0;
 
         ctx.lineCap = 'butt';
         ctx.lineWidth = rectThickness;
 
-        // Pass 1: Base editorial rectangles across the viewport
+        // Pass 1: Base editorial rectangles across the hero section
         ctx.beginPath();
         ctx.strokeStyle = baseColor;
         for (let i = 0; i < count; i++) {
@@ -162,13 +166,18 @@
 
     window.addEventListener('pointermove', (e) => {
         if (e.pointerType === 'touch') return;
+        const rect = host.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
         hasPointer = true;
-        targetX = e.clientX;
-        targetY = e.clientY;
+        targetX = e.clientX - rect.left;
+        targetY = e.clientY - rect.top;
         scheduleTick();
     }, { passive: true });
 
     window.addEventListener('resize', layout, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(layout).observe(host);
+    }
 
     // Redraw immediately when Dark / Light mode toggles
     const themeObserver = new MutationObserver(() => draw());
