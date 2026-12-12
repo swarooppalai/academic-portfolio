@@ -85,7 +85,7 @@ body.dark-mode {
 html, body {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='6' cy='6' r='4' fill='%23C4652A'/%3E%3C/svg%3E") 6 6, auto;
 }
-a, button, .btn, .project-card, .pub-card, .edu-card, .award-card, .talk-item, .contact-link, .hero-content, .chip, .tag, .stat-card {
+a, button, .btn, .project-card, .pub-card, .edu-card, .award-card, .talk-item, .contact-link, .hero-theme-badge, .chip, .tag, .stat-card {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23C4652A' fill-opacity='0.9'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%23FFFFFF'/%3E%3C/svg%3E") 8 8, pointer;
 }
 
@@ -110,14 +110,6 @@ body {
     line-height: 1.68;
     background-color: var(--surface-paper);
     color: var(--text-body);
-    /* Drafting graph paper background */
-    background-image: 
-        linear-gradient(var(--surface-grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--surface-grid) 1px, transparent 1px),
-        linear-gradient(var(--surface-grid-major) 1px, transparent 1px),
-        linear-gradient(90deg, var(--surface-grid-major) 1px, transparent 1px);
-    background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
-    background-attachment: fixed;
     transition: background-color var(--transition-base), color var(--transition-base);
     position: relative;
 }
@@ -272,66 +264,38 @@ a:hover {
 .hero-content {
     max-width: 740px;
     width: 100%;
-    background: var(--surface-cream);
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-    padding: 48px 40px;
-    box-shadow: var(--shadow-paper);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 36px 24px;
+    box-shadow: none;
     position: relative;
-    overflow: hidden;
-    user-select: none;
-    transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
-}
-
-.hero-content::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease-out;
-}
-
-.hero-content:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
-}
-.hero-content:hover::before {
-    transform: scaleX(1);
-}
-.hero-content:active {
-    transform: scale(0.995);
-    transition-duration: 0.08s;
 }
 
 /* ─── Hero Theme Button (Sun / Moon) ─── */
 .hero-theme-badge {
     position: absolute;
-    top: 18px;
-    right: 20px;
+    top: 10px;
+    right: 12px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 38px;
     height: 38px;
     padding: 0;
-    background: var(--surface-card);
+    background: var(--surface-cream);
     border: 1px solid var(--border-subtle);
     border-radius: 50%;
     color: var(--text-secondary);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow-paper);
     z-index: 15;
     pointer-events: auto;
     cursor: pointer;
-    transition: border-color var(--transition-base), color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+    transition: border-color var(--transition-base), color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
     user-select: none;
 }
 
-.hero-theme-badge:hover,
-.hero-content:hover .hero-theme-badge {
+.hero-theme-badge:hover {
     border-color: var(--accent);
     color: var(--accent);
     box-shadow: 0 4px 14px rgba(184, 91, 53, 0.18);
@@ -348,8 +312,7 @@ a:hover {
     transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.hero-theme-badge:hover .theme-badge-icon,
-.hero-content:hover .theme-badge-icon {
+.hero-theme-badge:hover .theme-badge-icon {
     transform: rotate(20deg) scale(1.1);
 }
 
@@ -379,7 +342,7 @@ a:hover {
     display: block;
     transition: transform var(--transition-base), border-color var(--transition-base);
 }
-.hero-content:hover .hero-photo {
+.hero-photo:hover {
     transform: scale(1.02);
     border-color: var(--accent);
 }
@@ -496,7 +459,6 @@ a:hover {
 /* ─── Sections ─── */
 .section {
     padding: 72px 0;
-    border-top: 1px solid var(--border-subtle);
 }
 .section-alt {
     background: transparent;
@@ -592,8 +554,8 @@ a:hover {
 /* ─── About Section ─── */
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 280px;
-    gap: 36px;
+    grid-template-columns: 1fr;
+    gap: 28px;
     align-items: start;
 }
 
@@ -2749,7 +2711,6 @@ body.dark-mode .leaflet-control-attribution a {
 /* ─── Footer ─── */
 .footer {
     padding: 44px 0 36px;
-    border-top: 1px solid var(--border-subtle);
     background: var(--surface-deep);
     color: #ffffffa6;
     text-align: center;

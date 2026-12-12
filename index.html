@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:ital,wght@0,400..600;1,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-    <link rel="stylesheet" href="style.css?v=20">
+    <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 
@@ -44,11 +44,11 @@
 
 <!-- ─── Hero ─── -->
 <header id="hero" role="banner">
-    <div class="hero-content" id="heroCard" tabindex="0" role="button" aria-label="Toggle Dark or Light theme">
-        <!-- Visual affordance badge (top-right corner) -->
-        <div class="hero-theme-badge" id="heroThemeBadge" role="button" tabindex="0" aria-label="Toggle Dark or Light theme" title="Toggle Dark/Light mode">
+    <div class="hero-content">
+        <!-- Theme toggle button (top-right corner) -->
+        <button type="button" class="hero-theme-badge" id="heroThemeBadge" aria-label="Toggle Dark or Light theme" title="Toggle Dark/Light mode">
             <span class="theme-badge-icon" id="heroThemeIcon"></span>
-        </div>
+        </button>
         <img src="swaroop-profile.jpg?v=2" alt="Swaroop Kumar Palai" class="hero-photo animate-in">
         <p class="hero-greeting animate-in delay-1">POST-DOCTORAL RESEARCHER · CNRS &amp; INSA TOULOUSE</p>
         <h1 class="hero-name animate-in delay-2">Swaroop Kumar Palai</h1>
@@ -87,24 +87,6 @@
                 <p class="about-lead">I am an experimental physicist specializing in quantum optics and nanophotonics, currently working at the intersection of <strong>quantum emitters</strong> and <strong>nanoscale photonic architectures</strong>.</p>
                 <p>My research focuses on controlling and enhancing the emission properties of nitrogen-vacancy (NV) centers in nanodiamonds by coupling them with dielectric and plasmonic metasurfaces. I bring deep expertise in AFM nanoxerography for deterministic nanoscale assembly, cryogenic spectroscopy, and custom optical instrumentation.</p>
                 <p>Prior to my postdoctoral work, my PhD at CNRS-LNCMI pioneered AFM ironing as a technique to improve the intrinsic optical quality of 2D semiconductor heterostructures, contributing to publications in <em>Nano Letters</em> and <em>2D Materials</em>.</p>
-            </div>
-            <div class="about-stats">
-                <a href="#publications" class="stat-card" title="View 8 Research Publications &amp; Preprints">
-                    <span class="stat-number">8</span>
-                    <span class="stat-label">Publications</span>
-                </a>
-                <a href="https://scholar.google.com/citations?user=A_FieckAAAAJ&amp;hl=en" target="_blank" rel="noopener" class="stat-card" title="View 46+ Citations on Google Scholar">
-                    <span class="stat-number">46+</span>
-                    <span class="stat-label">Citations</span>
-                </a>
-                <a href="#talks" class="stat-card" title="View Talks &amp; Conference Posters">
-                    <span class="stat-number">9+</span>
-                    <span class="stat-label">Talks &amp; Posters</span>
-                </a>
-                <a href="#research" class="stat-card" title="View 7+ Years Research Experience">
-                    <span class="stat-number">7+</span>
-                    <span class="stat-label">Years Research</span>
-                </a>
             </div>
         </div>
         <div class="research-interests">
@@ -375,7 +357,6 @@
                     <p class="pub-authors">Jasinski, J., Thompson, J., <strong>Palai, S.</strong>, Smiertka, M.,… &amp; Plochocka, P.</p>
                     <div class="pub-meta">
                         <span class="pub-journal">2D Materials, 11 (2), 025007</span>
-                        <span class="pub-cite">7 citations</span>
                     </div>
                 </div>
             </article>
@@ -387,7 +368,6 @@
                     <p class="pub-authors">Nowok, A., Mączka, M., Gągor, A., Ptak, M., Zaręba, J., <strong>Palai, S.</strong>, Sieradzki, A.</p>
                     <div class="pub-meta">
                         <span class="pub-journal">Chemistry of Materials, 36 (13), 6588–6597</span>
-                        <span class="pub-cite">13 citations</span>
                     </div>
                 </div>
             </article>
@@ -399,7 +379,6 @@
                     <p class="pub-authors"><strong>Palai, S. K.</strong>, Dyksik, M., Sokolowski, N… &amp; Plochocka, P.</p>
                     <div class="pub-meta">
                         <span class="pub-journal">Nano Letters, 23 (11), 4749–4755</span>
-                        <span class="pub-cite">16 citations</span>
                     </div>
                 </div>
             </article>
@@ -411,7 +390,6 @@
                     <p class="pub-authors">Sokołowski, N., <strong>Palai, S.</strong>, Dyksik, M., Posmyk, K., … &amp; Plochocka, P.</p>
                     <div class="pub-meta">
                         <span class="pub-journal">2D Materials, 10 (3), 034003</span>
-                        <span class="pub-cite">10 citations</span>
                     </div>
                 </div>
             </article>
@@ -845,7 +823,7 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="world-map-bg.js?v=2"></script>
-<script src="script.js?v=17"></script>
+<script src="world-map-bg.js?v=3"></script>
+<script src="script.js?v=18"></script>
 </body>
 </html>

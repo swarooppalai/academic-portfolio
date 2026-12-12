@@ -153,9 +153,9 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('resize', () => map.invalidateSize());
     }
 
-    // ─── Hero Card Dark Mode Toggle & Visual Affordance ───
-    const heroCard = document.getElementById('heroCard') || document.querySelector('.hero-content') || document.getElementById('heroThemeBadge');
+    // ─── Hero Dark Mode Toggle & Visual Affordance ───
     const heroThemeBadge = document.getElementById('heroThemeBadge');
+    const heroCard = heroThemeBadge || document.getElementById('heroCard');
     const heroThemeIcon  = document.getElementById('heroThemeIcon');
     const heroThemeText  = document.getElementById('heroThemeText');
 
@@ -194,19 +194,20 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         heroCard.addEventListener('click', (e) => {
-            // Do not toggle theme if clicking action buttons or links inside the hero card
-            if (e.target.closest('a, button, .btn')) {
+            if (heroCard !== heroThemeBadge && e.target.closest('a, button, .btn')) {
                 return;
             }
             toggleTheme();
         });
 
-        heroCard.addEventListener('keydown', (e) => {
-            if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a, button, .btn')) {
-                e.preventDefault();
-                toggleTheme();
-            }
-        });
+        if (heroCard.tagName !== 'BUTTON') {
+            heroCard.addEventListener('keydown', (e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a, button, .btn')) {
+                    e.preventDefault();
+                    toggleTheme();
+                }
+            });
+        }
     }
 });
 
