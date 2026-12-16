@@ -221,7 +221,7 @@ a:hover {
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
     margin: 0 auto;
 }
 
@@ -269,7 +269,19 @@ a:hover {
     letter-spacing: 0.08em;
     position: relative;
     padding: 6px 0 4px;
+    white-space: nowrap;
     transition: color var(--transition-fast);
+}
+
+.nav-num {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    margin-left: 2px;
+    vertical-align: super;
+    line-height: 0;
 }
 
 .nav-links a::after {
