@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atelier — Dr. Swaroop Kumar Palai</title>
-    <meta name="description" content="Atelier: An experimental physics craftroom and interactive workbench on precision optics, 2D exciton strain dynamics, NV centers, AFM nanoxerography, and single photons.">
+    <title>Atelier (Under Construction) — Swaroop Kumar Palai</title>
+    <meta name="description" content="Atelier: Experimental physics craftroom and interactive workbench — currently under construction.">
     <link rel="icon" type="image/png" sizes="128x128" href="swaroop-favicon.png?v=2">
     <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
     <link rel="shortcut icon" href="favicon.ico?v=2">
@@ -12,174 +12,125 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:ital,wght@0,400..600;1,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=18">
+    <link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
+<script>if(localStorage.getItem('portfolio-theme')==='dark')document.body.classList.add('dark-mode');</script>
 
-<a href="#labContent" class="skip-to-content">Skip to content</a>
+<a href="#atelierStatus" class="skip-to-content">Skip to content</a>
 
 <!-- ─── Navigation ─── -->
 <nav id="navbar" aria-label="Main Navigation">
     <div class="nav-inner">
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
-            <span class="bar bar-1" aria-hidden="true"></span>
-            <span class="bar bar-2" aria-hidden="true"></span>
-            <span class="bar bar-3" aria-hidden="true"></span>
-        </button>
+        <a href="index.html" class="nav-brand-mobile">Swaroop K. Palai</a>
         <ul class="nav-links" id="navLinks" role="menubar">
+            <li role="none"><a href="index.html" role="menuitem">Home</a></li>
             <li role="none"><a href="index.html#about" role="menuitem">About</a></li>
-            <li role="none"><a href="index.html#research" role="menuitem">Research</a></li>
-            <li role="none"><a href="atelier.html" class="active" role="menuitem">Atelier</a></li>
-            <li role="none"><a href="index.html#publications" role="menuitem">Publications</a></li>
-            <li role="none"><a href="index.html#education" role="menuitem">Education</a></li>
-            <li role="none"><a href="index.html#awards" role="menuitem">Awards</a></li>
-            <li role="none"><a href="index.html#talks" role="menuitem">Talks</a></li>
-            <li role="none"><a href="index.html#contact" role="menuitem">Contact</a></li>
+            <li role="none"><a href="research.html" role="menuitem">Research</a></li>
+            <li role="none"><a href="atelier.html" class="active" aria-current="page" role="menuitem">Atelier</a></li>
+            <li role="none"><a href="publications.html" role="menuitem">Publications</a></li>
+            <li role="none"><a href="education.html" role="menuitem">Education</a></li>
+            <li role="none"><a href="awards.html" role="menuitem">Awards</a></li>
+            <li role="none"><a href="talks.html" role="menuitem">Talks</a></li>
+            <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
         </ul>
+        <div class="nav-controls">
+            <button type="button" class="nav-theme-btn" id="themeToggleBtn" aria-label="Switch to dark mode" title="Switch to dark mode">
+                <span class="theme-badge-icon" id="themeToggleIcon"></span>
+            </button>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+                <span class="bar bar-1" aria-hidden="true"></span>
+                <span class="bar bar-2" aria-hidden="true"></span>
+                <span class="bar bar-3" aria-hidden="true"></span>
+            </button>
+        </div>
     </div>
 </nav>
 
-<!-- ─── Header ─── -->
-<header class="lab-page-header">
+<!-- ─── Main Content: Redesigned Under Construction Banner ─── -->
+<main id="atelierStatus" class="construction-wrap">
     <div class="container">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap;">
-            <div>
-                <a href="index.html" class="lab-back-link">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                    <span>Back to Academic Portfolio</span>
-                </a>
-                <p class="section-label" style="margin-top: 18px;">EXPERIMENTAL PHYSICS WORKSHOP · CNRS &amp; INSA TOULOUSE</p>
-                <h1 class="editorial-title" style="font-size: clamp(2.2rem, 5.5vw, 3.4rem); margin-bottom: 14px;">Atelier</h1>
-                <p class="lab-lead-desc" style="max-width: 820px; margin-bottom: 0;">
-                    An experimental craftroom and interactive workbench exploring precision optics alignment, 2D exciton strain dynamics, solid-state spin manipulation (NV centers), nanoscale electrostatic directed assembly, and single-photon correlation diagnostics.
-                </p>
+        <section class="construction-banner" aria-labelledby="atelierHeading">
+            <div class="construction-hazard-bar" aria-hidden="true"></div>
+
+            <div class="construction-inner">
+                <div>
+                    <a href="index.html" class="lab-back-link" style="margin-bottom: 18px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <span>Back to Home</span>
+                    </a>
+
+                    <div>
+                        <span class="construction-status">
+                            <span class="construction-dot" aria-hidden="true"></span>
+                            <span>Workbench Status · Under Construction</span>
+                        </span>
+                    </div>
+
+                    <h1 id="atelierHeading" class="construction-title">Atelier is Being Calibrated</h1>
+
+                    <p class="construction-desc">
+                        My experimental physics craftroom and interactive optical &amp; nanophotonic workbenches are currently undergoing a full rebuild. Technical essays and browser simulations will return here soon.
+                    </p>
+
+                    <div class="construction-actions">
+                        <a href="index.html" class="btn btn-primary">Return Home</a>
+                        <a href="research.html" class="btn btn-outline">Explore Research</a>
+                        <a href="publications.html" class="btn btn-outline">Publications</a>
+                    </div>
+                </div>
+
+                <!-- Drafting Table Optical Bench Schematic -->
+                <div class="construction-schematic" aria-hidden="true">
+                    <div class="construction-schematic-header">
+                        <span>BENCH SCHEMATIC // REV 2.0</span>
+                        <span>ALIGNING</span>
+                    </div>
+                    <svg class="construction-schematic-svg" viewBox="0 0 280 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Optical breadboard hole pattern -->
+                        <g fill="currentColor" opacity="0.22">
+                            <circle cx="28" cy="24" r="1.6"/><circle cx="64" cy="24" r="1.6"/><circle cx="100" cy="24" r="1.6"/><circle cx="136" cy="24" r="1.6"/><circle cx="172" cy="24" r="1.6"/><circle cx="208" cy="24" r="1.6"/><circle cx="244" cy="24" r="1.6"/>
+                            <circle cx="28" cy="60" r="1.6"/><circle cx="64" cy="60" r="1.6"/><circle cx="100" cy="60" r="1.6"/><circle cx="136" cy="60" r="1.6"/><circle cx="172" cy="60" r="1.6"/><circle cx="208" cy="60" r="1.6"/><circle cx="244" cy="60" r="1.6"/>
+                            <circle cx="28" cy="96" r="1.6"/><circle cx="64" cy="96" r="1.6"/><circle cx="100" cy="96" r="1.6"/><circle cx="136" cy="96" r="1.6"/><circle cx="172" cy="96" r="1.6"/><circle cx="208" cy="96" r="1.6"/><circle cx="244" cy="96" r="1.6"/>
+                            <circle cx="28" cy="132" r="1.6"/><circle cx="64" cy="132" r="1.6"/><circle cx="100" cy="132" r="1.6"/><circle cx="136" cy="132" r="1.6"/><circle cx="172" cy="132" r="1.6"/><circle cx="208" cy="132" r="1.6"/><circle cx="244" cy="132" r="1.6"/>
+                            <circle cx="28" cy="168" r="1.6"/><circle cx="64" cy="168" r="1.6"/><circle cx="100" cy="168" r="1.6"/><circle cx="136" cy="168" r="1.6"/><circle cx="172" cy="168" r="1.6"/><circle cx="208" cy="168" r="1.6"/><circle cx="244" cy="168" r="1.6"/>
+                        </g>
+                        <!-- Laser beam path -->
+                        <polyline points="26,144 96,144 96,52 216,52 216,130" stroke="#C4652A" stroke-width="2" stroke-dasharray="5 3"/>
+                        <!-- Laser source -->
+                        <rect x="14" y="132" width="28" height="24" rx="2" stroke="currentColor" stroke-width="1.5" fill="var(--surface-cream)"/>
+                        <text x="28" y="147" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="currentColor">532nm</text>
+                        <!-- Mirror M1 -->
+                        <line x1="84" y1="156" x2="108" y2="132" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        <text x="114" y="156" font-family="IBM Plex Mono, monospace" font-size="8" fill="currentColor">M1</text>
+                        <!-- Mirror M2 -->
+                        <line x1="84" y1="64" x2="108" y2="40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        <text x="72" y="38" font-family="IBM Plex Mono, monospace" font-size="8" fill="currentColor">M2</text>
+                        <!-- Beamsplitter -->
+                        <rect x="204" y="40" width="24" height="24" stroke="currentColor" stroke-width="1.4" fill="var(--accent-wash)"/>
+                        <line x1="204" y1="40" x2="228" y2="64" stroke="currentColor" stroke-width="1.2"/>
+                        <!-- Calibration target reticle -->
+                        <circle cx="216" cy="144" r="18" stroke="#C4652A" stroke-width="1.4"/>
+                        <circle cx="216" cy="144" r="8" stroke="#C4652A" stroke-width="1" stroke-dasharray="2 2"/>
+                        <circle cx="216" cy="144" r="2.5" fill="#C4652A"/>
+                    </svg>
+                </div>
             </div>
-            <div class="hero-theme-badge" id="heroCard" role="button" tabindex="0" aria-label="Toggle Dark or Light theme" style="position: static; margin-top: 12px; cursor: pointer;">
-                <span class="theme-badge-icon" id="heroThemeIcon"></span>
+
+            <div class="construction-roadmap">
+                <p class="construction-roadmap-label">Upcoming Interactive Workbenches</p>
+                <div class="construction-topics" aria-label="Planned workbench topics">
+                    <span class="construction-module-chip"><span class="construction-module-num">01</span> Free-Space Beam Walking</span>
+                    <span class="construction-module-chip"><span class="construction-module-num">02</span> 2D Exciton Strain Dynamics</span>
+                    <span class="construction-module-chip"><span class="construction-module-num">03</span> NV Center ODMR</span>
+                    <span class="construction-module-chip"><span class="construction-module-num">04</span> AFM Nanoxerography</span>
+                    <span class="construction-module-chip"><span class="construction-module-num">05</span> HBT Single-Photon Interferometry</span>
+                </div>
             </div>
-        </div>
-    </div>
-</header>
-
-<!-- ─── Main Content ─── -->
-<main id="labContent" class="section" style="padding-top: 10px;">
-    <div class="container">
-        <div class="atelier-cards-hub">
-            <div style="margin-bottom: 20px;">
-                <p class="section-label" style="margin-bottom: 6px;">RESEARCH WORKBENCHES &amp; EDITORIAL VLOGS</p>
-                <p style="font-family: var(--font-body); font-size: 1.05rem; color: var(--text-secondary); line-height: 1.6; margin: 0;">
-                    Select an experimental topic below to open its dedicated single-column article and interactive laboratory workbench.
-                </p>
-            </div>
-
-        <!-- Card 01 -->
-        <article class="atelier-topic-card">
-            <a href="atelier-beam-walking.html" class="atelier-card-link" aria-label="Read article: The Experimental Art of Beam Walking: Decoupling Spatial and Angular Degrees of Freedom">
-                <div class="atelier-card-top-row">
-                    <span class="atelier-card-badge">TOPIC 01</span>
-                    <span class="atelier-card-cat">Optics Instrumentation · Free-Space Alignment</span>
-                </div>
-                <h2 class="atelier-card-title">The Experimental Art of Beam Walking: Decoupling Spatial and Angular Degrees of Freedom</h2>
-                <p class="atelier-card-abstract">A freely propagating laser beam possesses four spatial degrees of freedom that cannot be independently steered by a single mirror without severe clipping. We detail the two-mirror feedback algorithm through dual pinhole apertures, cross-talk compensation, and thermal drift recovery for 4 Kelvin confocal cryostats.</p>
-                <div class="atelier-card-footer">
-                    <div class="atelier-card-tags">
-                        <span class="topic-tag">Beam Steering</span><span class="topic-tag">Dual Pinhole</span><span class="topic-tag">4K Confocal Cryostat</span><span class="topic-tag">Collinear Alignment</span>
-                    </div>
-                    <div class="atelier-card-action">
-                        <span class="atelier-card-meta">5 min read &middot; Interactive Workbench</span>
-                        <span class="atelier-card-cta">Read Article &amp; Launch Simulation &rarr;</span>
-                    </div>
-                </div>
-            </a>
-        </article>
-
-        <!-- Card 02 -->
-        <article class="atelier-topic-card">
-            <a href="atelier-2d-excitons.html" class="atelier-card-link" aria-label="Read article: Strain Recovery & Exciton Dehybridization in Twisted TMDC Bilayers">
-                <div class="atelier-card-top-row">
-                    <span class="atelier-card-badge">TOPIC 02</span>
-                    <span class="atelier-card-cat">2D Materials · Moiré Superlattices</span>
-                </div>
-                <h2 class="atelier-card-title">Strain Recovery & Exciton Dehybridization in Twisted TMDC Bilayers</h2>
-                <p class="atelier-card-abstract">Interfacial hydrocarbon bubbles and inhomogeneous strain quench moiré optical quality in van der Waals heterostructures. We examine contact-mode AFM mechanical ironing to sweep defects, recover sub-nanometer atomic contact, and sharpen momentum-indirect exciton linewidths in MoSe₂/MoS₂.</p>
-                <div class="atelier-card-footer">
-                    <div class="atelier-card-tags">
-                        <span class="topic-tag">AFM Ironing</span><span class="topic-tag">MoSe₂/MoS₂</span><span class="topic-tag">Moiré Excitons</span><span class="topic-tag">Strain Relief</span>
-                    </div>
-                    <div class="atelier-card-action">
-                        <span class="atelier-card-meta">6 min read &middot; Interactive Workbench</span>
-                        <span class="atelier-card-cta">Read Article &amp; Launch Simulation &rarr;</span>
-                    </div>
-                </div>
-            </a>
-        </article>
-
-        <!-- Card 03 -->
-        <article class="atelier-topic-card">
-            <a href="atelier-nv-centers.html" class="atelier-card-link" aria-label="Read article: Coherent Spin Readout: Optically Detected Magnetic Resonance in Diamond">
-                <div class="atelier-card-top-row">
-                    <span class="atelier-card-badge">TOPIC 03</span>
-                    <span class="atelier-card-cat">Quantum Sensing · Solid-State Spins</span>
-                </div>
-                <h2 class="atelier-card-title">Coherent Spin Readout: Optically Detected Magnetic Resonance in Diamond</h2>
-                <p class="atelier-card-abstract">Negatively charged nitrogen-vacancy (NV⁻) centers in nanodiamond provide atomic-scale quantum magnetometers. We demonstrate continuous-wave optical polarization into the ms=0 spin state, microwave ESR sweep at 2.87 GHz, and optical detection of Zeeman sublevel splitting.</p>
-                <div class="atelier-card-footer">
-                    <div class="atelier-card-tags">
-                        <span class="topic-tag">NV Centers</span><span class="topic-tag">ODMR Spectroscopy</span><span class="topic-tag">Zeeman Shift</span><span class="topic-tag">2.87 GHz ESR</span>
-                    </div>
-                    <div class="atelier-card-action">
-                        <span class="atelier-card-meta">6 min read &middot; Interactive Workbench</span>
-                        <span class="atelier-card-cta">Read Article &amp; Launch Simulation &rarr;</span>
-                    </div>
-                </div>
-            </a>
-        </article>
-
-        <!-- Card 04 -->
-        <article class="atelier-topic-card">
-            <a href="atelier-nanoxerography.html" class="atelier-card-link" aria-label="Read article: Nanoscale Electrostatic Trapping: AFM Nanoxerography for Quantum Emitters">
-                <div class="atelier-card-top-row">
-                    <span class="atelier-card-badge">TOPIC 04</span>
-                    <span class="atelier-card-cat">Nanofabrication · Directed Assembly</span>
-                </div>
-                <h2 class="atelier-card-title">Nanoscale Electrostatic Trapping: AFM Nanoxerography for Quantum Emitters</h2>
-                <p class="atelier-card-abstract">Deterministic coupling of single quantum emitters to dielectric metasurfaces requires sub-50 nm spatial accuracy. We demonstrate conductive AFM tip charge injection on PMMA thin films to create localized electrostatic charge templates that trap colloidal nanodiamonds.</p>
-                <div class="atelier-card-footer">
-                    <div class="atelier-card-tags">
-                        <span class="topic-tag">Nanoxerography</span><span class="topic-tag">AFM Lithography</span><span class="topic-tag">Electrostatic Trapping</span><span class="topic-tag">Deterministic Assembly</span>
-                    </div>
-                    <div class="atelier-card-action">
-                        <span class="atelier-card-meta">5 min read &middot; Interactive Workbench</span>
-                        <span class="atelier-card-cta">Read Article &amp; Launch Simulation &rarr;</span>
-                    </div>
-                </div>
-            </a>
-        </article>
-
-        <!-- Card 05 -->
-        <article class="atelier-topic-card">
-            <a href="atelier-single-photons.html" class="atelier-card-link" aria-label="Read article: HBT Interferometry: Verifying Single-Photon Antibunching">
-                <div class="atelier-card-top-row">
-                    <span class="atelier-card-badge">TOPIC 05</span>
-                    <span class="atelier-card-cat">Quantum Optics · Photon Statistics</span>
-                </div>
-                <h2 class="atelier-card-title">HBT Interferometry: Verifying Single-Photon Antibunching</h2>
-                <p class="atelier-card-abstract">To prove that an emission source is a true quantum emitter rather than an ensemble, we measure the second-order photon autocorrelation function g⁽²⁾(τ) using a Hanbury Brown–Twiss interferometer. We analyze timing jitter, photon antibunching, and the hallmark g⁽²⁾(0) < 0.5 signature.</p>
-                <div class="atelier-card-footer">
-                    <div class="atelier-card-tags">
-                        <span class="topic-tag">HBT Interferometer</span><span class="topic-tag">g²(τ) Antibunching</span><span class="topic-tag">Single Photons</span><span class="topic-tag">Quantum Emitters</span>
-                    </div>
-                    <div class="atelier-card-action">
-                        <span class="atelier-card-meta">5 min read &middot; Interactive Workbench</span>
-                        <span class="atelier-card-cta">Read Article &amp; Launch Simulation &rarr;</span>
-                    </div>
-                </div>
-            </a>
-        </article>
-
-        </div>
+        </section>
     </div>
 </main>
+
 <!-- ─── Footer ─── -->
 <footer class="footer">
     <div class="container">
@@ -194,11 +145,10 @@
             <span class="footer-sep">·</span>
             <a href="mailto:palaiswaroop@gmail.com">Email</a>
         </div>
-        <p>&copy; 2026 Dr. Swaroop Kumar Palai. All rights reserved.</p>
+        <p>&copy; 2026 Swaroop Kumar Palai. All rights reserved.</p>
     </div>
 </footer>
 
-<script src="script.js?v=2"></script>
-<script src="lab-simulations.js?v=2"></script>
+<script src="script.js?v=19"></script>
 </body>
 </html>

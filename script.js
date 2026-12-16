@@ -51,29 +51,38 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // ─── Active nav link on scroll ───
-    const isAtelierPage = window.location.pathname.includes('atelier');
-    if (!isAtelierPage) {
-        const sections = document.querySelectorAll('.section, #hero');
-        const navAnchors = document.querySelectorAll('.nav-links a');
+    // ─── Active nav link (multi-page + Home/About scroll spy) ───
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    const pathName = window.location.pathname.split('/').pop() || 'index.html';
+    const isHomePage = pathName === '' || pathName === 'index.html';
 
-        const updateActiveLink = () => {
-            let current = '';
-            sections.forEach(section => {
-                const top = section.offsetTop - 120;
-                if (window.scrollY >= top) {
-                    current = section.getAttribute('id');
-                }
-            });
+    if (isHomePage) {
+        const heroEl = document.getElementById('hero');
+        const aboutEl = document.getElementById('about');
+
+        const updateHomeActiveLink = () => {
+            let onAbout = false;
+            if (aboutEl) {
+                const aboutTop = aboutEl.getBoundingClientRect().top + window.scrollY;
+                onAbout = window.scrollY >= (aboutTop - 140);
+            }
             navAnchors.forEach(a => {
-                a.classList.remove('active');
-                if (a.getAttribute('href') === `#${current}`) {
-                    a.classList.add('active');
-                }
+                const href = a.getAttribute('href');
+                const isHomeLink = href === 'index.html' || href === '#hero';
+                const isAboutLink = href === 'index.html#about' || href === '#about';
+                a.classList.toggle('active', onAbout ? isAboutLink : isHomeLink);
             });
         };
-        window.addEventListener('scroll', updateActiveLink, { passive: true });
-        updateActiveLink();
+
+        window.addEventListener('scroll', updateHomeActiveLink, { passive: true });
+        updateHomeActiveLink();
+    } else {
+        const isAtelierSubpage = pathName.startsWith('atelier');
+        navAnchors.forEach(a => {
+            const href = a.getAttribute('href');
+            const matches = href === pathName || (isAtelierSubpage && href === 'atelier.html');
+            a.classList.toggle('active', matches);
+        });
     }
 
     // ─── Scroll reveal (Intersection Observer) ───
@@ -153,23 +162,26 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('resize', () => map.invalidateSize());
     }
 
-    // ─── Hero Dark Mode Toggle & Visual Affordance ───
+    // ─── Navbar Dark / Light Mode Toggle ───
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
     const heroThemeBadge = document.getElementById('heroThemeBadge');
-    const heroCard = heroThemeBadge || document.getElementById('heroCard');
-    const heroThemeIcon  = document.getElementById('heroThemeIcon');
-    const heroThemeText  = document.getElementById('heroThemeText');
+    const heroCard = document.getElementById('heroCard');
+    const themeTrigger = themeToggleBtn || heroThemeBadge || heroCard;
+    const themeIcons = document.querySelectorAll('#themeToggleIcon, #heroThemeIcon');
+    const heroThemeText = document.getElementById('heroThemeText');
 
     const moonIconSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
     const sunIconSvg  = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
 
     const syncThemeUI = (isDark) => {
-        if (heroThemeIcon) heroThemeIcon.innerHTML = isDark ? sunIconSvg : moonIconSvg;
+        themeIcons.forEach(icon => { icon.innerHTML = isDark ? sunIconSvg : moonIconSvg; });
         if (heroThemeText) heroThemeText.textContent = '';
-        const badges = document.querySelectorAll('.hero-theme-badge');
+        const badges = document.querySelectorAll('.nav-theme-btn, .hero-theme-badge');
         badges.forEach(b => {
             const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
             b.setAttribute('title', label);
             b.setAttribute('aria-label', label);
+            b.setAttribute('aria-pressed', isDark ? 'true' : 'false');
         });
     };
 
@@ -182,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     syncThemeUI(initialIsDark);
 
-    if (heroCard) {
+    if (themeTrigger) {
         const toggleTheme = () => {
             const isDark = document.body.classList.toggle('dark-mode');
             localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
@@ -193,15 +205,15 @@ document.addEventListener('DOMContentLoaded', () => {
             window.dispatchEvent(new Event('resize'));
         };
 
-        heroCard.addEventListener('click', (e) => {
-            if (heroCard !== heroThemeBadge && e.target.closest('a, button, .btn')) {
+        themeTrigger.addEventListener('click', (e) => {
+            if (themeTrigger === heroCard && e.target.closest('a, button, .btn')) {
                 return;
             }
             toggleTheme();
         });
 
-        if (heroCard.tagName !== 'BUTTON') {
-            heroCard.addEventListener('keydown', (e) => {
+        if (themeTrigger.tagName !== 'BUTTON') {
+            themeTrigger.addEventListener('keydown', (e) => {
                 if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a, button, .btn')) {
                     e.preventDefault();
                     toggleTheme();
