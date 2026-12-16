@@ -197,14 +197,14 @@ a:hover {
 }
 
 .nav-inner {
-    max-width: 960px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 0 28px;
+    padding: 0 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    height: 62px;
+    gap: 28px;
+    height: 66px;
 }
 
 .nav-brand-mobile {
@@ -221,7 +221,7 @@ a:hover {
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: clamp(18px, 2.2vw, 30px);
     margin: 0 auto;
 }
 
@@ -262,11 +262,11 @@ a:hover {
 
 .nav-links a {
     font-family: var(--font-ui);
-    font-size: 0.8125rem;
+    font-size: 0.78rem;
     font-weight: 500;
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     position: relative;
     padding: 6px 0 4px;
     white-space: nowrap;
@@ -275,13 +275,14 @@ a:hover {
 
 .nav-num {
     font-family: var(--font-mono);
-    font-size: 0.58rem;
+    font-size: 0.56rem;
     font-weight: 600;
     color: var(--accent);
     letter-spacing: 0.02em;
-    margin-left: 2px;
+    margin-left: 3px;
     vertical-align: super;
     line-height: 0;
+    opacity: 0.9;
 }
 
 .nav-links a::after {
@@ -3158,11 +3159,12 @@ body.dark-mode .leaflet-control-attribution a {
     }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
     /* Mobile & Tablet Nav Drawer */
     .nav-inner {
         justify-content: space-between;
         padding: 0 18px;
+        height: 62px;
     }
     .nav-brand-mobile {
         display: inline-flex;
